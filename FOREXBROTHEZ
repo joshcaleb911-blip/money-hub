@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forex Brotherz — Smart Trading. Stronger Profits.</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root{
+  --bg: #060912;
+  --bg-panel: #0D1220;
+  --bg-panel-2: #0A0F1C;
+  --line: rgba(255,255,255,0.08);
+  --line-strong: rgba(255,255,255,0.14);
+  --text: #EDEFF5;
+  --text-dim: #8892A6;
+  --blue: #3D7CFF;
+  --blue-dim: #1E3A6B;
+  --gold: #E0B25B;
+  --green: #24C97F;
+  --red: #F14C5A;
+  --radius: 10px;
+}
+
+*{ box-sizing: border-box; margin:0; padding:0; }
+html{ scroll-behavior: smooth; }
+body{
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+h1,h2,h3,h4{ font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.02em; }
+a{ color: inherit; text-decoration: none; }
+img{ max-width:100%; display:block; }
+.mono{ font-family: 'JetBrains Mono', monospace; }
+.wrap{ max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+
+/* ---------- background texture ---------- */
+body::before{
+  content:"";
+  position: fixed; inset:0;
+  background:
+    radial-gradient(circle at 15% 8%, rgba(61,124,255,0.10), transparent 40%),
+    radial-gradient(circle at 88% 20%, rgba(224,178,91,0.06), transparent 35%),
+    radial-gradient(circle at 50% 100%, rgba(61,124,255,0.05), transparent 45%);
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ---------- topbar ---------- */
+.topbar{
+  background: #04060D;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--text-dim);
+}
+.topbar .wrap{
+  display:flex; justify-content: space-between; align-items:center;
+  height: 40px;
+}
+.topbar-left{ display:flex; gap:24px; }
+.topbar-left span{ display:flex; align-items:center; gap:6px; }
+.topbar-right{ display:flex; gap:20px; align-items:center; }
+.topbar-right a:hover{ color: var(--text); }
+
+/* ---------- nav ---------- */
+nav{
+  position: sticky; top:0; z-index: 50;
+  background: rgba(6,9,18,0.85);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+nav .wrap{
+  display:flex; align-items:center; justify-content: space-between;
+  height: 76px;
+}
+.logo{
+  display:flex; align-items:center; gap:12px;
+  font-family:'Space Grotesk'; font-weight:700; font-size:20px;
+}
+.logo .mark{
+  width:40px; height:40px; border-radius:8px;
+  background: linear-gradient(135deg, var(--blue), #1a3a8f);
+  display:flex; align-items:center; justify-content:center;
+  position:relative; overflow:hidden;
+}
+.logo .mark svg{ width:24px; height:24px; }
+.logo .sub{
+  display:block; font-family:'Inter'; font-weight:500; font-size:9.5px;
+  letter-spacing: 0.14em; color: var(--gold); text-transform:uppercase;
+  margin-top:1px;
+}
+.navlinks{ display:flex; gap:34px; font-size:14.5px; font-weight:500; }
+.navlinks a{ color: var(--text-dim); position:relative; padding: 6px 0; transition: color .15s; }
+.navlinks a:hover, .navlinks a.active{ color: var(--text); }
+.navlinks a.active::after{
+  content:""; position:absolute; left:0; right:0; bottom:-2px; height:2px;
+  background: var(--blue); border-radius:2px;
+}
+.nav-cta{ display:flex; gap:14px; align-items:center; }
+.btn{
+  display:inline-flex; align-items:center; gap:8px;
+  padding: 11px 22px; border-radius: 7px; font-weight:600; font-size:14px;
+  border:1px solid transparent; cursor:pointer; transition: all .18s ease;
+}
+.btn-primary{ background: var(--blue); color:#fff; }
+.btn-primary:hover{ background:#2f68e0; transform: translateY(-1px); }
+.btn-ghost{ border-color: var(--line-strong); color: var(--text); }
+.btn-ghost:hover{ border-color: var(--blue); color: var(--blue); }
+.login-link{ font-size:14px; color: var(--text-dim); }
+.login-link:hover{ color: var(--text); }
+
+/* ---------- hero ---------- */
+.hero{ position:relative; padding: 84px 0 60px; overflow:hidden; }
+.hero .wrap{ display:grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items:center; position:relative; z-index:2;}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:'JetBrains Mono'; font-size:12px; color: var(--green);
+  border:1px solid rgba(36,201,127,0.35); background: rgba(36,201,127,0.08);
+  padding: 6px 12px; border-radius: 30px; margin-bottom:24px;
+}
+.eyebrow .dot{ width:6px; height:6px; border-radius:50%; background: var(--green); box-shadow: 0 0 8px var(--green); animation: pulse 1.8s infinite; }
+@keyframes pulse{ 0%,100%{opacity:1} 50%{opacity:.3} }
+.hero h1{
+  font-size: 56px; font-weight:700; line-height: 1.04; margin-bottom: 22px;
+}
+.hero h1 .grad{
+  background: linear-gradient(90deg, var(--blue), #7fa8ff 60%, var(--gold));
+  -webkit-background-clip: text; background-clip:text; color:transparent;
+}
+.hero p.lead{
+  font-size: 17px; color: var(--text-dim); max-width: 480px; margin-bottom: 34px;
+}
+.hero-actions{ display:flex; gap:14px; margin-bottom:44px; }
+.btn-lg{ padding: 15px 28px; font-size:15px; }
+.trust-row{ display:flex; gap:34px; flex-wrap:wrap; }
+.trust-item{ display:flex; gap:10px; align-items:flex-start; font-size:12.5px; color: var(--text-dim); }
+.trust-item svg{ flex-shrink:0; margin-top:2px; color: var(--gold); }
+.trust-item b{ display:block; color: var(--text); font-size:13.5px; font-weight:600; }
+
+/* hero visual */
+.hero-visual{ position:relative; }
+.chart-card{
+  background: linear-gradient(180deg, var(--bg-panel), var(--bg-panel-2));
+  border: 1px solid var(--line-strong); border-radius: 16px; padding: 26px;
+  box-shadow: 0 30px 70px -20px rgba(0,0,0,0.6);
+  position:relative;
+}
+.chart-card-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }
+.chart-pair{ font-family:'Space Grotesk'; font-weight:700; font-size:17px; }
+.chart-price{ font-family:'JetBrains Mono'; font-size: 22px; font-weight:700; color: var(--green); }
+.chart-sub{ font-size:12px; color: var(--text-dim); }
+.candles{ display:flex; align-items:flex-end; gap:5px; height:150px; margin: 10px 0 6px; }
+.candle{ flex:1; border-radius:2px; position:relative; }
+.candle.up{ background: var(--green); }
+.candle.down{ background: var(--red); }
+.candle::before{
+  content:""; position:absolute; left:50%; top:-8px; width:1px; height:8px;
+  background: inherit; transform: translateX(-50%);
+}
+.chart-foot{ display:flex; justify-content:space-between; font-size:11px; color: var(--text-dim); margin-top:8px; font-family:'JetBrains Mono'; }
+.floating-badge{
+  position:absolute; background: var(--bg-panel); border:1px solid var(--line-strong);
+  border-radius:10px; padding:12px 16px; display:flex; align-items:center; gap:10px;
+  box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5); font-size:13px;
+}
+.floating-badge.b1{ top:-18px; right:-10px; animation: float1 5s ease-in-out infinite; }
+.floating-badge.b2{ bottom:20px; left:-28px; animation: float2 6s ease-in-out infinite; }
+@keyframes float1{ 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+@keyframes float2{ 0%,100%{transform:translateY(0)} 50%{transform:translateY(8px)} }
+.floating-badge .ic{ width:32px; height:32px; border-radius:8px; display:flex; align-items:center; justify-content:center; }
+.b1 .ic{ background: rgba(36,201,127,0.15); color: var(--green); }
+.b2 .ic{ background: rgba(224,178,91,0.15); color: var(--gold); }
+.floating-badge b{ display:block; font-size:14px; }
+.floating-badge span{ color: var(--text-dim); font-size:11.5px; }
+
+/* ---------- ticker ---------- */
+.ticker-strip{
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  background: var(--bg-panel-2); overflow:hidden; position:relative;
+}
+.ticker-track{ display:flex; gap:0; width:max-content; animation: scrollTick 32s linear infinite; }
+.ticker-strip:hover .ticker-track{ animation-play-state: paused; }
+@keyframes scrollTick{ from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.tick{
+  display:flex; align-items:center; gap:10px; padding: 14px 30px;
+  border-right:1px solid var(--line); font-family:'JetBrains Mono'; font-size:13px; white-space:nowrap;
+}
+.tick .sym{ color: var(--text-dim); font-weight:500; }
+.tick .val{ font-weight:700; }
+.tick .chg.up{ color: var(--green); }
+.tick .chg.down{ color: var(--red); }
+.tick .live-label{ background: var(--blue); color:#fff; font-size:10.5px; padding:3px 8px; border-radius:4px; font-weight:700; letter-spacing:.06em; }
+
+/* ---------- section shell ---------- */
+section{ position:relative; z-index:1; padding: 84px 0; }
+.section-head{ margin-bottom: 44px; max-width: 620px; }
+.section-tag{ font-family:'JetBrains Mono'; font-size:12px; color: var(--gold); letter-spacing:.1em; text-transform:uppercase; margin-bottom:12px; display:block; }
+.section-head h2{ font-size: 36px; font-weight:700; margin-bottom: 12px; }
+.section-head p{ color: var(--text-dim); font-size:15.5px; }
+
+/* ---------- why choose ---------- */
+.why-grid{ display:grid; grid-template-columns: repeat(4,1fr); gap:20px; }
+.why-card{
+  background: var(--bg-panel); border:1px solid var(--line); border-radius: 14px;
+  padding: 28px 24px; transition: border-color .2s, transform .2s;
+}
+.why-card:hover{ border-color: var(--blue-dim); transform: translateY(-4px); }
+.why-num{ font-family:'JetBrains Mono'; font-size:12px; color: var(--text-dim); margin-bottom:16px; }
+.why-icon{ width:44px; height:44px; border-radius:10px; background: rgba(61,124,255,0.12); color:var(--blue); display:flex; align-items:center; justify-content:center; margin-bottom:18px; }
+.why-card h3{ font-size:17px; margin-bottom:8px; }
+.why-card p{ font-size:14px; color: var(--text-dim); }
+
+/* ---------- services ---------- */
+.services{ background: var(--bg-panel-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.svc-grid{ display:grid; grid-template-columns: repeat(5, 1fr); gap:1px; background: var(--line); border:1px solid var(--line); border-radius:16px; overflow:hidden; }
+.svc-cell{
+  background: var(--bg-panel-2); padding: 32px 24px; min-height: 210px;
+  display:flex; flex-direction:column; justify-content:space-between;
+  transition: background .2s;
+}
+.svc-cell:hover{ background: #0F1526; }
+.svc-icon{ width:40px; height:40px; border-radius:9px; display:flex; align-items:center; justify-content:center; margin-bottom: 20px; }
+.svc-cell h4{ font-size:15.5px; margin-bottom:6px; }
+.svc-cell p{ font-size:12.5px; color: var(--text-dim); margin-bottom: 16px; }
+.svc-cell .go{ font-size:12.5px; color: var(--blue); font-weight:600; display:inline-flex; align-items:center; gap:5px; }
+
+/* ---------- market + news ---------- */
+.split-panel{ display:grid; grid-template-columns: 1.5fr 1fr; gap:24px; }
+.panel-card{ background: var(--bg-panel); border:1px solid var(--line); border-radius:16px; padding:28px; }
+.panel-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom: 22px; }
+.panel-head h3{ font-size:19px; }
+.panel-head a{ font-size:12.5px; color: var(--blue); font-weight:600; }
+.news-row{ display:flex; gap:14px; align-items:flex-start; padding: 14px 0; border-bottom:1px solid var(--line); }
+.news-row:last-child{ border-bottom:none; }
+.flag{ width:28px; height:20px; border-radius:3px; flex-shrink:0; margin-top:2px; background: var(--blue-dim); display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:700; }
+.news-title{ font-size:14px; font-weight:600; margin-bottom:2px; }
+.news-time{ font-size:11.5px; color: var(--text-dim); font-family:'JetBrains Mono'; }
+.impact{ margin-left:auto; font-size:10px; font-weight:700; padding:4px 9px; border-radius:5px; background: rgba(241,76,90,0.15); color: var(--red); border:1px solid rgba(241,76,90,0.3); letter-spacing:.04em; white-space:nowrap; }
+
+.why-card-inner{ display:flex; flex-direction:column; gap:14px; }
+.reason-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom:22px; }
+.reason-item{ display:flex; gap:12px; padding:16px; background: var(--bg-panel-2); border-radius:10px; border:1px solid var(--line); }
+.reason-item .ic{ width:36px; height:36px; border-radius:8px; background: rgba(224,178,91,0.14); color:var(--gold); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.reason-item h4{ font-size:14px; margin-bottom:4px; }
+.reason-item p{ font-size:12.5px; color: var(--text-dim); }
+.cta-inline{
+  display:flex; justify-content:space-between; align-items:center; gap: 20px;
+  background: linear-gradient(120deg, rgba(61,124,255,0.15), rgba(224,178,91,0.08));
+  border:1px solid var(--blue-dim); border-radius: 12px; padding: 22px 26px;
+}
+.cta-inline h4{ font-size:16px; margin-bottom:4px; }
+.cta-inline p{ font-size:12.5px; color: var(--text-dim); }
+
+/* ---------- feature strip ---------- */
+.feature-strip{ display:grid; grid-template-columns: repeat(4,1fr); gap:20px; }
+.feat-card{ border:1px solid var(--line); border-radius:14px; padding: 26px; background: var(--bg-panel); position:relative; overflow:hidden; }
+.feat-card::before{ content:""; position:absolute; top:0; left:0; right:0; height:3px; background: linear-gradient(90deg,var(--blue),var(--gold)); opacity:0; transition:opacity .2s; }
+.feat-card:hover::before{ opacity:1; }
+.feat-icon{ width:42px; height:42px; border-radius:10px; background: rgba(61,124,255,0.12); color: var(--blue); display:flex; align-items:center; justify-content:center; margin-bottom:18px; }
+.feat-card h4{ font-size:16px; margin-bottom:8px; }
+.feat-card p{ font-size:13px; color:var(--text-dim); margin-bottom:16px; }
+.feat-card .go{ font-size:12.5px; color: var(--blue); font-weight:600; }
+.mini-spark{ height:36px; display:flex; align-items:flex-end; gap:3px; margin-top:14px; }
+.mini-spark div{ flex:1; border-radius:1px; }
+
+/* ---------- domain band ---------- */
+.domain-band{ background: var(--bg-panel); border:1px solid var(--line); border-radius: 18px; padding: 40px 44px; display:grid; grid-template-columns: 1.1fr 1fr; gap:40px; align-items:center; }
+.domain-search{ display:flex; gap:10px; margin: 18px 0 16px; }
+.domain-search input{
+  flex:1; background: var(--bg-panel-2); border:1px solid var(--line-strong); border-radius:8px;
+  padding: 13px 16px; color: var(--text); font-size:14px; font-family:'JetBrains Mono';
+}
+.domain-search input:focus{ outline:none; border-color: var(--blue); }
+.tld-row{ display:flex; gap:10px; flex-wrap:wrap; }
+.tld-chip{ font-family:'JetBrains Mono'; font-size:12.5px; border:1px solid var(--line-strong); padding:7px 13px; border-radius:20px; color: var(--text-dim); }
+.tld-chip b{ color: var(--gold); font-weight:700; }
+.perk-list{ display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.perk-list li{ list-style:none; display:flex; gap:8px; align-items:center; font-size:13.5px; color: var(--text-dim); }
+.perk-list li svg{ color: var(--green); flex-shrink:0; }
+
+/* ---------- footer ---------- */
+footer{ background: #04060D; border-top:1px solid var(--line); padding: 64px 0 28px; }
+.foot-grid{ display:grid; grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr 1.2fr; gap: 32px; margin-bottom: 48px; }
+.foot-about p{ font-size:13px; color: var(--text-dim); margin: 18px 0 20px; max-width:230px; }
+.foot-col h5{ font-size:13px; margin-bottom:16px; letter-spacing:.04em; color: var(--text); }
+.foot-col a{ display:block; font-size:13px; color: var(--text-dim); margin-bottom:11px; }
+.foot-col a:hover{ color: var(--blue); }
+.social-row{ display:flex; gap:10px; margin: 16px 0 22px; }
+.social-row a{ width:34px; height:34px; border-radius:8px; border:1px solid var(--line-strong); display:flex; align-items:center; justify-content:center; }
+.social-row a:hover{ border-color: var(--blue); color: var(--blue); }
+.sub-row{ display:flex; gap:8px; }
+.sub-row input{ flex:1; background: var(--bg-panel-2); border:1px solid var(--line-strong); border-radius:7px; padding:11px 13px; color:var(--text); font-size:13px; }
+.foot-bottom{ border-top:1px solid var(--line); padding-top: 26px; display:flex; justify-content:space-between; font-size:12.5px; color: var(--text-dim); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1080px){
+  .hero .wrap{ grid-template-columns:1fr; }
+  .hero-visual{ order:-1; }
+  .why-grid{ grid-template-columns: repeat(2,1fr); }
+  .svc-grid{ grid-template-columns: repeat(3,1fr); }
+  .split-panel{ grid-template-columns:1fr; }
+  .feature-strip{ grid-template-columns: repeat(2,1fr); }
+  .domain-band{ grid-template-columns:1fr; }
+  .foot-grid{ grid-template-columns: 1fr 1fr 1fr; }
+  .navlinks{ display:none; }
+  .topbar-left span:nth-child(2){ display:none; }
+}
+@media (max-width: 620px){
+  .hero h1{ font-size: 38px; }
+  .why-grid, .svc-grid, .feature-strip{ grid-template-columns: 1fr; }
+  .foot-grid{ grid-template-columns: 1fr 1fr; }
+  .wrap{ padding: 0 20px; }
+  .reason-grid{ grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="topbar-left">
+      <span>✉ support@forexbrotherz.com</span>
+      <span>☎ +971 50 123 4567</span>
+    </div>
+    <div class="topbar-right">
+      <a href="#">Live Chat</a>
+      <a href="#">Login</a>
+    </div>
+  </div>
+</div>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">
+      <div class="mark">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M3 17l5-6 4 4 8-9" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div>
+        FOREX BROTHERZ
+        <span class="sub">Forex at its best</span>
+      </div>
+    </div>
+    <div class="navlinks">
+      <a href="#" class="active">Home</a>
+      <a href="#">About Us</a>
+      <a href="#">Services</a>
+      <a href="#">Education</a>
+      <a href="#">Tools</a>
+      <a href="#">News</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <a class="login-link" href="#">Login</a>
+      <a class="btn btn-primary" href="#">Register</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="dot"></span>MARKETS OPEN · LONDON SESSION</div>
+      <h1>Smart trading.<br>Stronger <span class="grad">profits.</span></h1>
+      <p class="lead">Forex Brotherz is your trusted partner in the forex market — managed accounts, accurate daily signals, powerful EAs, and world-class education, built by traders who put their own capital on the line.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="#">Start Trading →</a>
+        <a class="btn btn-ghost btn-lg" href="#">Explore Services</a>
+      </div>
+      <div class="trust-row">
+        <div class="trust-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z" stroke="currentColor" stroke-width="1.6"/></svg>
+          <div><b>10,000+</b>trusted clients</div>
+        </div>
+        <div class="trust-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 15l-5.878 3.09L7.24 11.545 2.482 6.91l6.545-.955L12 0l2.973 5.955 6.545.955-4.759 4.635 1.118 6.545z" stroke="currentColor" stroke-width="1.6"/></svg>
+          <div><b>5+ years</b>trading excellence</div>
+        </div>
+        <div class="trust-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="10" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7a4 4 0 018 0v3" stroke="currentColor" stroke-width="1.6"/></svg>
+          <div><b>Regulated</b>fund safety</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="chart-card">
+        <div class="chart-card-head">
+          <div>
+            <div class="chart-pair">XAU / USD</div>
+            <div class="chart-sub">Gold Spot · updated live</div>
+          </div>
+          <div style="text-align:right">
+            <div class="chart-price">2,337.65</div>
+            <div class="chart-sub" style="color:var(--green)">▲ +0.35% today</div>
+          </div>
+        </div>
+        <div class="candles" id="candles"></div>
+        <div class="chart-foot"><span>08:00</span><span>12:00</span><span>16:00</span><span>20:00</span></div>
+      </div>
+      <div class="floating-badge b1">
+        <div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div><b>92% win rate</b><span>last 30 days signals</span></div>
+      </div>
+      <div class="floating-badge b2">
+        <div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <div><b>EAs run 24/5</b><span>fully automated</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker-strip">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<section class="why">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">Why Forex Brotherz</span>
+      <h2>Built by traders, for traders</h2>
+      <p>Every service on this page exists because we needed it ourselves first — capital management, signals, and tools that hold up in live markets, not just backtests.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M17 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2M11 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <h3>Trade for investors</h3>
+        <p>We manage capital with professional, drawdown-aware risk management.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zM12 6v6l4 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <h3>Accurate signals</h3>
+        <p>High-probability setups delivered daily, with entries, SL and TP.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 17l6-6 4 4 8-9M21 6v5h-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Market analysis</h3>
+        <p>Daily technical and fundamental breakdowns before the session opens.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="13" r="2.5" stroke="currentColor" stroke-width="1.6"/></svg></div>
+        <h3>Powerful EAs</h3>
+        <p>Automated MT5 trading bots tuned for consistency across conditions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">Our Services</span>
+      <h2>Everything you need, in one place</h2>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-cell">
+        <div>
+          <div class="svc-icon" style="background:rgba(61,124,255,0.14);color:var(--blue)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 20V10M12 20V4M20 20v-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+          <h4>Trade for Investors</h4>
+          <p>Managed capital, transparent reporting, monthly payouts.</p>
+        </div>
+        <span class="go">View →</span>
+      </div>
+      <div class="svc-cell">
+        <div>
+          <div class="svc-icon" style="background:rgba(224,178,91,0.14);color:var(--gold)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2a15 15 0 010 20 15 15 0 010-20zM2 12h20" stroke="currentColor" stroke-width="1.6"/></svg></div>
+          <h4>Forex Signals</h4>
+          <p>Daily entries with high win-rate probability across majors.</p>
+        </div>
+        <span class="go">View →</span>
+      </div>
+      <div class="svc-cell">
+        <div>
+          <div class="svc-icon" style="background:rgba(36,201,127,0.14);color:var(--green)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 3v18h18M7 15l4-4 3 3 5-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h4>Market Analysis</h4>
+          <p>Technical and fundamental reads to keep you ahead of the move.</p>
+        </div>
+        <span class="go">View →</span>
+      </div>
+      <div class="svc-cell">
+        <div>
+          <div class="svc-icon" style="background:rgba(241,76,90,0.14);color:var(--red)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="4" y="8" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M9 8V6a3 3 0 016 0v2" stroke="currentColor" stroke-width="1.6"/></svg></div>
+          <h4>Expert Advisors</h4>
+          <p>Automated bots for MT5, built and stress-tested in-house.</p>
+        </div>
+        <span class="go">View →</span>
+      </div>
+      <div class="svc-cell">
+        <div>
+          <div class="svc-icon" style="background:rgba(61,124,255,0.14);color:var(--blue)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22 10L12 4 2 10l10 6 10-6zM6 12.5V17c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+          <h4>Forex Education</h4>
+          <p>Courses and webinars from beginner to advanced strategy.</p>
+        </div>
+        <span class="go">View →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="split-panel">
+      <div class="panel-card">
+        <div class="panel-head">
+          <h3>Ready to grow your capital?</h3>
+        </div>
+        <div class="reason-grid">
+          <div class="reason-item">
+            <div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6" stroke="currentColor" stroke-width="1.6"/></svg></div>
+            <div><h4>Professional team</h4><p>Experienced traders and analysts working for your success.</p></div>
+          </div>
+          <div class="reason-item">
+            <div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M3 17l6-6 4 4 8-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+            <div><h4>Proven strategies</h4><p>Data-driven systems with a consistent, published track record.</p></div>
+          </div>
+          <div class="reason-item">
+            <div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z" stroke="currentColor" stroke-width="1.6"/></svg></div>
+            <div><h4>Secure &amp; transparent</h4><p>Your capital sits with regulated brokers. We never touch deposits.</p></div>
+          </div>
+          <div class="reason-item">
+            <div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M4 4v16h16M8 15l3-3 3 2 4-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+            <div><h4>24/7 support</h4><p>A real desk, not a bot — here whenever the market is.</p></div>
+          </div>
+        </div>
+        <div class="cta-inline">
+          <div>
+            <h4>Join thousands of successful traders and investors</h4>
+            <p>Open an account in minutes, fund it, and get today's signals instantly.</p>
+          </div>
+          <a class="btn btn-primary" href="#" style="white-space:nowrap">Join Now</a>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-head">
+          <h3>High Impact News</h3>
+          <a href="#">View all →</a>
+        </div>
+        <div class="news-row">
+          <div class="flag">US</div>
+          <div style="flex:1"><div class="news-title">Non-Farm Payrolls (NFP)</div><div class="news-time">Fri · 13:30 GMT</div></div>
+          <span class="impact">HIGH</span>
+        </div>
+        <div class="news-row">
+          <div class="flag">US</div>
+          <div style="flex:1"><div class="news-title">CPI m/m</div><div class="news-time">Wed · 13:30 GMT</div></div>
+          <span class="impact">HIGH</span>
+        </div>
+        <div class="news-row">
+          <div class="flag">GB</div>
+          <div style="flex:1"><div class="news-title">BOE Interest Rate Decision</div><div class="news-time">Thu · 11:00 GMT</div></div>
+          <span class="impact">HIGH</span>
+        </div>
+        <div class="news-row">
+          <div class="flag">EU</div>
+          <div style="flex:1"><div class="news-title">ECB Interest Rate Decision</div><div class="news-time">Tue · 12:15 GMT</div></div>
+          <span class="impact">HIGH</span>
+        </div>
+        <div class="news-row">
+          <div class="flag">US</div>
+          <div style="flex:1"><div class="news-title">PPI m/m</div><div class="news-time">Mon · 13:30 GMT</div></div>
+          <span class="impact">HIGH</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">Explore</span>
+      <h2>Tools that keep you ahead</h2>
+    </div>
+    <div class="feature-strip">
+      <div class="feat-card">
+        <div class="feat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2a15 15 0 010 20 15 15 0 010-20zM2 12h20" stroke="currentColor" stroke-width="1.6"/></svg></div>
+        <h4>Forex Signals</h4>
+        <p>Daily accurate signals with high win-rate probability.</p>
+        <div class="mini-spark" id="spark1"></div>
+        <span class="go">View signals →</span>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 17l6-6 4 4 8-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h4>Market Analysis</h4>
+        <p>Technical and fundamental reads, published every session.</p>
+        <div class="mini-spark" id="spark2"></div>
+        <span class="go">View analysis →</span>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="4" y="8" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M9 8V6a3 3 0 016 0v2" stroke="currentColor" stroke-width="1.6"/></svg></div>
+        <h4>Expert Advisors</h4>
+        <p>Automated trading bots built for all market conditions.</p>
+        <div class="mini-spark" id="spark3"></div>
+        <span class="go">View EAs →</span>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22 10L12 4 2 10l10 6 10-6zM6 12.5V17c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <h4>Forex Education</h4>
+        <p>Learn trading from the basics through advanced strategy.</p>
+        <div class="mini-spark" id="spark4"></div>
+        <span class="go">Start learning →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="domain-band">
+      <div>
+        <h3 style="font-size:24px;margin-bottom:6px;">Get your domain &amp; hosting</h3>
+        <p style="color:var(--text-dim);font-size:14px;">Secure your professional identity online, and get your trading brand hosted with us.</p>
+        <div class="domain-search">
+          <input type="text" placeholder="yourdomain.com">
+          <a class="btn btn-primary" href="#" style="white-space:nowrap">Search Domain</a>
+        </div>
+        <div class="tld-row">
+          <span class="tld-chip">.com <b>$12.99</b>/yr</span>
+          <span class="tld-chip">.net <b>$14.99</b>/yr</span>
+          <span class="tld-chip">.org <b>$13.99</b>/yr</span>
+          <span class="tld-chip">.co <b>$24.99</b>/yr</span>
+        </div>
+      </div>
+      <div>
+        <h4 style="font-size:14px;margin-bottom:16px;color:var(--text-dim);letter-spacing:.04em;">INCLUDED WITH HOSTING</h4>
+        <ul class="perk-list">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Free SSL certificate</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Daily backups</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>24/7 support</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>99.9% uptime</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <div class="logo" style="font-size:17px;">
+          <div class="mark" style="width:34px;height:34px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 17l5-6 4 4 8-9" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div>FOREX BROTHERZ<span class="sub">Forex at its best</span></div>
+        </div>
+        <p>Your trusted partner in the forex market — trading, signals, analysis and education, built by traders.</p>
+        <div class="social-row">
+          <a href="#">f</a><a href="#">◎</a><a href="#">▶</a><a href="#">✈</a><a href="#">𝕏</a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h5>Company</h5>
+        <a href="#">About Us</a><a href="#">Our Team</a><a href="#">Careers</a><a href="#">Contact Us</a>
+      </div>
+      <div class="foot-col">
+        <h5>Services</h5>
+        <a href="#">Trade for Investors</a><a href="#">Forex Signals</a><a href="#">Market Analysis</a><a href="#">Expert Advisors</a>
+      </div>
+      <div class="foot-col">
+        <h5>Education</h5>
+        <a href="#">All Courses</a><a href="#">Webinars</a><a href="#">Trading Guides</a><a href="#">FAQ</a>
+      </div>
+      <div class="foot-col">
+        <h5>Legal</h5>
+        <a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Risk Disclosure</a><a href="#">Refund Policy</a>
+      </div>
+      <div class="foot-col">
+        <h5>Stay Connected</h5>
+        <p style="font-size:13px;color:var(--text-dim);margin-bottom:12px;">Subscribe for daily signals and market news.</p>
+        <div class="sub-row">
+          <input type="email" placeholder="Enter your email">
+          <a class="btn btn-primary" href="#" style="padding:11px 16px;">Go</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Forex Brotherz. All Rights Reserved.</span>
+      <span>Trading forex involves risk. Past performance is not indicative of future results.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// hero candlestick chart
+const candlesEl = document.getElementById('candles');
+const heights = [40,65,50,80,55,90,70,100,60,85,75,110,95,120,90,130,105,140,115,150];
+let prev = 60;
+heights.forEach((h,i)=>{
+  const up = h >= prev;
+  prev = h;
+  const c = document.createElement('div');
+  c.className = 'candle ' + (up ? 'up' : 'down');
+  c.style.height = h + 'px';
+  candlesEl.appendChild(c);
+});
+
+// ticker
+const tickerData = [
+  {sym:'EUR/USD', val:'1.08245', chg:'+0.24%', up:true},
+  {sym:'GBP/USD', val:'1.26532', chg:'-0.15%', up:false},
+  {sym:'XAU/USD', val:'2337.65', chg:'+0.35%', up:true},
+  {sym:'USD/JPY', val:'156.643', chg:'-0.10%', up:false},
+  {sym:'BTC/USD', val:'66,245.12', chg:'+0.78%', up:true},
+  {sym:'US30', val:'39,872.4', chg:'+0.12%', up:true},
+  {sym:'WTI/USD', val:'78.34', chg:'-0.42%', up:false},
+  {sym:'AUD/USD', val:'0.66210', chg:'+0.08%', up:true},
+];
+const track = document.getElementById('tickerTrack');
+function buildTicker(){
+  let html = '<div class="tick"><span class="live-label">LIVE</span></div>';
+  [...tickerData, ...tickerData].forEach(t=>{
+    html += `<div class="tick"><span class="sym">${t.sym}</span><span class="val">${t.val}</span><span class="chg ${t.up?'up':'down'}">${t.up?'▲':'▼'} ${t.chg}</span></div>`;
+  });
+  track.innerHTML = html;
+}
+buildTicker();
+
+// mini sparklines
+function spark(id, seed){
+  const el = document.getElementById(id);
+  let val = 50;
+  for(let i=0;i<14;i++){
+    val += (Math.random()-0.45)*20;
+    val = Math.max(15, Math.min(100, val));
+    const bar = document.createElement('div');
+    bar.style.height = val + '%';
+    bar.style.background = i === 13 ? 'var(--blue)' : 'rgba(61,124,255,0.35)';
+    el.appendChild(bar);
+  }
+}
+spark('spark1'); spark('spark2'); spark('spark3'); spark('spark4');
+</script>
+</body>
+</html>
